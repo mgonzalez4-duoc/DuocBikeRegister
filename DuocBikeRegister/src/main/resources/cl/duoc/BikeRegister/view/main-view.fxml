@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.BikeRegister.controller.MainController">
+ <top><VBox spacing="5" styleClass="panel-formulario"><padding><Insets top="14" right="18" bottom="14" left="18"/></padding><Label text="DuocBikeRegister" styleClass="titulo"/><Label text="Sistema de registro y administración de bicicletas y scooters de estudiantes Duoc UC."/></VBox></top>
+ <center><TabPane tabClosingPolicy="UNAVAILABLE">
+  <tabs>
+   <Tab text="1. Registrar">
+    <ScrollPane fitToWidth="true"><content><VBox spacing="12" styleClass="panel-formulario"><padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+     <Label text="Datos del estudiante" styleClass="seccion"/>
+     <GridPane hgap="10" vgap="9">
+      <columnConstraints><ColumnConstraints percentWidth="16"/><ColumnConstraints percentWidth="34"/><ColumnConstraints percentWidth="16"/><ColumnConstraints percentWidth="34"/></columnConstraints>
+      <Label text="RUT (sin DV)" GridPane.rowIndex="0" GridPane.columnIndex="0"/><TextField fx:id="rutField" promptText="Ej. 12345678" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+      <Label text="DV" GridPane.rowIndex="0" GridPane.columnIndex="2"/><TextField fx:id="dvField" promptText="9 o K" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+      <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/><TextField fx:id="nombreField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+      <Label text="Apellido" GridPane.rowIndex="1" GridPane.columnIndex="2"/><TextField fx:id="apellidoField" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+      <Label text="Carrera" GridPane.rowIndex="2" GridPane.columnIndex="0"/><TextField fx:id="carreraField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+      <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="2"/><TextField fx:id="telefonoField" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+      <Label text="Correo" GridPane.rowIndex="3" GridPane.columnIndex="0"/><TextField fx:id="correoField" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+     </GridPane>
+     <Separator/><Label text="Datos del vehículo" styleClass="seccion"/>
+     <GridPane hgap="10" vgap="9">
+      <columnConstraints><ColumnConstraints percentWidth="16"/><ColumnConstraints percentWidth="34"/><ColumnConstraints percentWidth="16"/><ColumnConstraints percentWidth="34"/></columnConstraints>
+      <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/><ComboBox fx:id="tipoCombo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+      <Label text="Marca" GridPane.rowIndex="0" GridPane.columnIndex="2"/><TextField fx:id="marcaField" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+      <Label text="Modelo" GridPane.rowIndex="1" GridPane.columnIndex="0"/><TextField fx:id="modeloField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+      <Label text="Color" GridPane.rowIndex="1" GridPane.columnIndex="2"/><TextField fx:id="colorField" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+      <Label text="N° de serie" GridPane.rowIndex="2" GridPane.columnIndex="0"/><TextField fx:id="serieField" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+     </GridPane>
+     <HBox spacing="10"><Button text="Registrar estudiante y vehículo" onAction="#registrar" styleClass="boton-primario"/><Button text="Limpiar formulario" onAction="#limpiar"/></HBox>
+    </VBox></content></ScrollPane>
+   </Tab>
+   <Tab text="2. Listado">
+    <VBox spacing="12" styleClass="panel-tabla"><padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+     <Label text="Estudiantes y vehículos registrados" styleClass="seccion"/>
+     <HBox spacing="8"><TextField fx:id="buscarField" promptText="Buscar por RUT"/><Button text="Buscar" onAction="#buscar" styleClass="boton-primario"/><Button text="Recargar" onAction="#recargar"/></HBox>
+     <TableView fx:id="tabla" VBox.vgrow="ALWAYS"><columns>
+      <TableColumn fx:id="colRut" text="RUT" prefWidth="90"/><TableColumn fx:id="colNombre" text="Nombre" prefWidth="110"/><TableColumn fx:id="colApellido" text="Apellido" prefWidth="110"/><TableColumn fx:id="colCarrera" text="Carrera" prefWidth="145"/><TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/><TableColumn fx:id="colMarca" text="Marca" prefWidth="90"/><TableColumn fx:id="colModelo" text="Modelo" prefWidth="100"/><TableColumn fx:id="colSerie" text="N° Serie" prefWidth="120"/>
+     </columns></TableView><Label text="Selecciona una fila para cargar sus datos en el formulario de Registro." wrapText="true"/>
+    </VBox>
+   </Tab>
+   <Tab text="3. Administración">
+    <VBox spacing="14" styleClass="panel-formulario"><padding><Insets top="24" right="26" bottom="24" left="26"/></padding>
+     <Label text="Administración de registros" styleClass="titulo"/>
+     <Label text="Para modificar un registro, selecciónalo primero en la pestaña Listado. Sus datos aparecerán en el formulario Registro. Allí puedes editar los campos y luego volver aquí para guardar los cambios." wrapText="true"/>
+     <HBox spacing="10"><Button text="Actualizar registro seleccionado" onAction="#actualizar" styleClass="boton-primario"/><Button text="Eliminar registro seleccionado" onAction="#eliminar" styleClass="boton-eliminar"/><Button text="Limpiar selección" onAction="#limpiar"/></HBox>
+     <Label text="La eliminación borra primero el vehículo asociado y después al estudiante." wrapText="true"/>
+    </VBox>
+   </Tab>
+  </tabs>
+ </TabPane></center>
+ <bottom><Label fx:id="estadoLabel" text="Sistema iniciado. Listo para trabajar." styleClass="seccion" maxWidth="Infinity"/></bottom>
+</BorderPane>
