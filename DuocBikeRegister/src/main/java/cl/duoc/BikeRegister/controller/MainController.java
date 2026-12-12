@@ -188,7 +188,6 @@ public class MainController {
     private Vehiculo leerVehiculo(String rut) {
         Vehiculo v = "Scooter".equals(tipoCombo.getValue()) ? new Scooter() : new Bicicleta();
         v.setRutUsuario(rut);
-        v.setTipo(tipoCombo.getValue());
         v.setMarca(marcaField.getText().trim());
         v.setModelo(modeloField.getText().trim());
         v.setColor(colorField.getText().trim());
