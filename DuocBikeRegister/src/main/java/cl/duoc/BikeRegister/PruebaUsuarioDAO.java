@@ -12,7 +12,7 @@ public class PruebaUsuarioDAO {
 
         Usuario usuario = new Usuario(
                 "12345678",
-                "9",
+                "5",
                 "Juan",
                 "Perez",
                 "Ingenieria Informatica",
