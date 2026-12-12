@@ -3,6 +3,9 @@ package cl.duoc.BikeRegister;
 import cl.duoc.BikeRegister.Repository.UsuarioDAO;
 import cl.duoc.BikeRegister.model.Usuario;
 
+// Crea un usuario de prueba, útil para probar conexion y escritura en BB.DD
+
+
 public class PruebaUsuarioDAO {
 
     public static void main(String[] args) {

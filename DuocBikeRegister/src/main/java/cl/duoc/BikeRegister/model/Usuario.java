@@ -1,7 +1,7 @@
 package cl.duoc.BikeRegister.model;
 
 public class Usuario {
-    // Atributos
+    // Atributos de la clase
     private String rut;
     private String dv;
     private String nombre;
@@ -14,11 +14,10 @@ public class Usuario {
     public Usuario() {
     }
 
-    // Constructor completo
+    // Constructor con parámetros
     public Usuario(String rut, String dv, String nombre,
                    String apellido, String carrera,
                    String telefono, String correo) {
-
         this.rut = rut;
         this.dv = dv;
         this.nombre = nombre;

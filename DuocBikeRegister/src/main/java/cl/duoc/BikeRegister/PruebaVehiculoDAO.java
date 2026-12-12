@@ -3,6 +3,8 @@ package cl.duoc.BikeRegister;
 import cl.duoc.BikeRegister.Repository.VehiculoDAO;
 import cl.duoc.BikeRegister.model.Bicicleta;
 
+// Crea un vehiculo de prueba, útil para probar conexion y escritura en BB.DD
+
 public class PruebaVehiculoDAO {
 
     public static void main(String[] args) {

@@ -9,7 +9,7 @@ import java.sql.SQLException;
 
 public class UsuarioDAO {
 
-    // Método para registrar un usuario
+    //Metodo para registrar un usuario
     public boolean registrar(Usuario usuario) {
 
         String sql = "INSERT INTO usuarios " +
