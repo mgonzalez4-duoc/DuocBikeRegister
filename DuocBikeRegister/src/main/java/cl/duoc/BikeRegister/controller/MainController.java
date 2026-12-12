@@ -5,6 +5,7 @@ import cl.duoc.BikeRegister.model.Bicicleta;
 import cl.duoc.BikeRegister.model.Scooter;
 import cl.duoc.BikeRegister.model.Usuario;
 import cl.duoc.BikeRegister.model.Vehiculo;
+import cl.duoc.BikeRegister.model.RutUtil;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -130,8 +131,8 @@ public class MainController {
         if (vacio(dvField)) return errorCampo("Dígito verificador", "ingresa el DV.", dvField);
         if (!dvField.getText().trim().matches("[0-9kK]"))
             return errorCampo("Dígito verificador", "debe ser un número entre 0 y 9 o la letra K.", dvField);
-        // Proyecto académico con datos ficticios: se valida el formato del RUT,
-        // pero no se exige que el DV coincida con el algoritmo módulo 11.
+        if(!RutUtil.esValido(rutField.getText(), dvField.getText())){
+            return errorCampo("RUT", "el digito verificador no corresponde a este RUT.", dvField);}
         if (vacio(nombreField)) return errorCampo("Nombre", "este campo es obligatorio.", nombreField);
         if (!SOLO_LETRAS.matcher(nombreField.getText().trim()).matches())
             return errorCampo("Nombre", "usa solamente letras; no ingreses números.", nombreField);
@@ -167,17 +168,6 @@ public class MainController {
         mostrarError(campo + ": " + mensaje);
         control.requestFocus();
         return false;
-    }
-
-    private boolean rutValido(String rut, String dv) {
-        int suma = 0, multiplicador = 2;
-        for (int i = rut.length() - 1; i >= 0; i--) {
-            suma += Character.getNumericValue(rut.charAt(i)) * multiplicador;
-            multiplicador = multiplicador == 7 ? 2 : multiplicador + 1;
-        }
-        int resultado = 11 - (suma % 11);
-        String esperado = resultado == 11 ? "0" : resultado == 10 ? "K" : String.valueOf(resultado);
-        return esperado.equalsIgnoreCase(dv.trim());
     }
 
     private boolean telefonoValido(String telefono) {
