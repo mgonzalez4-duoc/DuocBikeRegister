@@ -84,4 +84,20 @@ public class Usuario {
     public void setCorreo(String correo) {
         this.correo = correo;
     }
+
+    public String getRutFormateado() {
+        return RutUtil.formatear(rut, dv);
+    }
+
+    public String getNombreCompleto(){
+        return nombre + " " + apellido;
+    }
+
+    @Override
+    public String toString() {
+        return getRutFormateado() + " - " + getNombreCompleto();
+    }
+
+
+
 }

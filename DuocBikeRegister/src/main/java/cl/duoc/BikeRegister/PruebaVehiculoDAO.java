@@ -12,7 +12,6 @@ public class PruebaVehiculoDAO {
         Bicicleta bicicleta = new Bicicleta();
 
         bicicleta.setRutUsuario("12345678");
-        bicicleta.setTipo("Bicicleta");
         bicicleta.setMarca("Trek");
         bicicleta.setModelo("Marlin 5");
         bicicleta.setColor("Negro");
