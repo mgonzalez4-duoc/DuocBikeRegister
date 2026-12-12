@@ -10,10 +10,10 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(App.class.getResource("/cl/duoc/BikeRegister/view/main-view.fxml"));
         Scene scene = new Scene(loader.load(), 1120, 760);
-        scene.getStylesheets().add(App.class.getResource("/css/estilos.css").toExternalForm());
+        scene.getStylesheets().add(App.class.getResource("/cl/duoc/BikeRegister/css/estilos.css").toExternalForm());
         stage.setTitle("DuocBikeRegister | Registro de vehículos");
-        stage.setMinWidth(950);
-        stage.setMinHeight(680);
+        stage.setMinWidth(1200);
+        stage.setMinHeight(800);
         stage.setScene(scene);
         stage.show();
     }
