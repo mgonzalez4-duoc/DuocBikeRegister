@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+
+<?import javafx.scene.control.*?>
+
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.BikeRegister.controller.ListadoController">
+
+    <top>
+        <VBox spacing="5" styleClass="panel-formulario">
+            <padding>
+                <Insets top="14" right="18" bottom="14" left="18"/>
+            </padding>
+            <Label text="DuocBikeRegister" styleClass="titulo"/>
+            <Label text="Consulta de estudiantes y vehículos registrados."/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12" styleClass="panel-tabla">
+            <padding>
+                <Insets top="16" right="16" bottom="16" left="16"/>
+            </padding>
+
+            <Label text="Estudiantes y vehículos registrados" styleClass="seccion"/>
+
+            <HBox spacing="8">
+                <TextField fx:id="buscarField"
+                           promptText="Buscar por RUT"
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Buscar"
+                        onAction="#buscar"
+                        styleClass="boton-primario"/>
+                <Button text="Recargar"
+                        onAction="#recargar"/>
+            </HBox>
+
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colRut" text="RUT" prefWidth="90"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="110"/>
+                    <TableColumn fx:id="colApellido" text="Apellido" prefWidth="110"/>
+                    <TableColumn fx:id="colCarrera" text="Carrera" prefWidth="145"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="90"/>
+                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="100"/>
+                    <TableColumn fx:id="colSerie" text="N° Serie" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <Label text="Selecciona una fila para consultar o administrar sus datos."
+                   wrapText="true"/>
+
+            <HBox spacing="10">
+                <Button text="Ir a Registro" onAction="#abrirRegistro"/>
+
+                <Button text="Ir a Administración"
+                        onAction="#abrirAdministracion"
+                        styleClass="boton-primario"/>
+
+                <Button text="Control de Acceso"
+                        onAction="#abrirControlAcceso"
+                        styleClass="boton-primario"/>
+            </HBox>
+            <Label fx:id="estadoLabel"
+                   text="Listado de registros."
+                   styleClass="seccion"/>
+        </VBox>
+    </center>
+
+</BorderPane>

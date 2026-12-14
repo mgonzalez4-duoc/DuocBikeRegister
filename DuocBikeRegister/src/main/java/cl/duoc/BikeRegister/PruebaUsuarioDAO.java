@@ -22,12 +22,12 @@ public class PruebaUsuarioDAO {
 
         UsuarioDAO dao = new UsuarioDAO();
 
-        boolean resultado = dao.registrar(usuario);
-
-        if (resultado) {
+        try {
+            dao.registrar(usuario);
             System.out.println("Usuario registrado correctamente");
-        } else {
+        } catch (Exception e) {
             System.out.println("No se pudo registrar el usuario");
+            e.printStackTrace();
         }
     }
 }

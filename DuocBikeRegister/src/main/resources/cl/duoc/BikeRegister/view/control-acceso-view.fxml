@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.BikeRegister.controller.ControlAccesoController">
+
+    <top>
+        <VBox spacing="6" styleClass="panel-formulario">
+            <padding>
+                <Insets top="18" right="20" bottom="18" left="20"/>
+            </padding>
+
+            <Label text="DuocBikeRegister" styleClass="titulo"/>
+            <Label text="Control de ingreso y salida de vehículos"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="18" styleClass="panel-tabla">
+            <padding>
+                <Insets top="25" right="30" bottom="25" left="30"/>
+            </padding>
+
+            <Label text="Control de Acceso" styleClass="seccion"/>
+
+            <Label text="Ingresa el número de serie del vehículo:"/>
+
+            <HBox spacing="10">
+                <TextField fx:id="serieField"
+                           promptText="Número de serie"
+                           HBox.hgrow="ALWAYS"/>
+
+                <Button text="Buscar vehículo"
+                        onAction="#buscarVehiculo"
+                        styleClass="boton-primario"/>
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Información del vehículo" styleClass="seccion"/>
+
+            <GridPane hgap="15" vgap="12">
+
+                <Label text="Propietario:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="propietarioLabel" text="Sin información"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label fx:id="rutLabel" text="Sin información"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Tipo de vehículo:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label fx:id="tipoLabel" text="Sin información"
+                       GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Label fx:id="marcaLabel" text="Sin información"
+                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <Label fx:id="modeloLabel" text="Sin información"
+                       GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label text="Color:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <Label fx:id="colorLabel" text="Sin información"
+                       GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                <Label text="Número de serie:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                <Label fx:id="numeroSerieLabel" text="Sin información"
+                       GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+            </GridPane>
+
+            <Separator/>
+
+            <Label text="Estado de acceso" styleClass="seccion"/>
+
+            <Label fx:id="estadoLabel"
+                   text="Busca un vehículo para comenzar."
+                   wrapText="true"/>
+
+            <HBox spacing="12">
+                <Button fx:id="ingresoButton"
+                        text="Registrar ingreso"
+                        onAction="#registrarIngreso"
+                        styleClass="boton-primario"
+                        disable="true"/>
+
+                <Button fx:id="salidaButton"
+                        text="Registrar salida"
+                        onAction="#registrarSalida"
+                        disable="true"/>
+            </HBox>
+
+            <Separator/>
+
+            <HBox spacing="10">
+                <Button text="Volver al listado"
+                        onAction="#volverListado"/>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

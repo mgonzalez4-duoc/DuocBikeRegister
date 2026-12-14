@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.BikeRegister.controller.AdministracionController">
+
+    <top>
+        <VBox spacing="5" styleClass="panel-formulario">
+            <padding>
+                <Insets top="14" right="18" bottom="14" left="18"/>
+            </padding>
+
+            <Label text="DuocBikeRegister" styleClass="titulo"/>
+            <Label text="Administración de estudiantes y vehículos."/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="12" styleClass="panel-formulario">
+
+                <padding>
+                    <Insets top="20" right="25" bottom="20" left="25"/>
+                </padding>
+
+                <Label text="Editar estudiante" styleClass="titulo"/>
+
+                <GridPane hgap="12" vgap="10">
+
+                    <Label text="RUT" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="rutField" editable="false"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="DV" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="dvField"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="nombreField"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Apellido" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <TextField fx:id="apellidoField"
+                               GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                    <Label text="Carrera" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="carreraField"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Teléfono" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                    <TextField fx:id="telefonoField"
+                               GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                    <Label text="Correo" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="correoField"
+                               GridPane.columnIndex="1" GridPane.columnSpan="3"
+                               GridPane.rowIndex="3"/>
+
+                </GridPane>
+
+                <Separator/>
+
+                <Label text="Editar vehículo" styleClass="titulo"/>
+
+                <GridPane hgap="12" vgap="10">
+
+                    <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="tipoCombo"
+                              GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Marca" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="marcaField"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Modelo" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="modeloField"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Color" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <TextField fx:id="colorField"
+                               GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                    <Label text="N° de serie" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="serieField"
+                               GridPane.columnIndex="1" GridPane.columnSpan="3"
+                               GridPane.rowIndex="2"/>
+
+                </GridPane>
+
+                <Separator/>
+
+                <HBox spacing="12">
+
+                    <Button text="Guardar cambios"
+                            onAction="#actualizar"
+                            styleClass="boton-primario"/>
+
+                    <Button text="Eliminar registro"
+                            onAction="#eliminar"
+                            styleClass="boton-eliminar"/>
+
+                </HBox>
+
+                <Button text="Volver al listado"
+                        onAction="#abrirListado"/>
+
+                <Button text="Volver al registro"
+                        onAction="#abrirRegistro"/>
+
+                <Label fx:id="estadoLabel"
+                       text="Administración de registros."
+                       styleClass="seccion"
+                       wrapText="true"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

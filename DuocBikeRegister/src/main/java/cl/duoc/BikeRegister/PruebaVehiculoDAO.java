@@ -19,12 +19,12 @@ public class PruebaVehiculoDAO {
 
         VehiculoDAO dao = new VehiculoDAO();
 
-        boolean resultado = dao.registrar(bicicleta);
-
-        if (resultado) {
-            System.out.println("Vehiculo registrado correctamente");
-        } else {
-            System.out.println("No se pudo registrar el vehiculo");
+        try {
+            dao.registrar(bicicleta);
+            System.out.println("Vehículo registrado correctamente");
+        } catch (Exception e) {
+            System.out.println("No se pudo registrar el vehículo");
+            e.printStackTrace();
         }
     }
 

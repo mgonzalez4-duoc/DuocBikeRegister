@@ -23,6 +23,7 @@ public class RegistroAccesoDAO {
 
         try (Connection conexion = ConexionBD.conectar();
              PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+            ps.setInt(1, registro.getVehiculo().getId());
             ps.setTimestamp(2, Timestamp.valueOf(registro.getFechaIngreso()));
             ps.executeUpdate();
 

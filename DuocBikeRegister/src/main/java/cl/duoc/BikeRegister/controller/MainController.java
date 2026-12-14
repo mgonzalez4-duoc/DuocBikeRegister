@@ -251,14 +251,36 @@ public class MainController {
     }
 
     public static class FilaRegistro {
-        private final String rut, dv, nombre, apellido, carrera, telefono, correo, tipo, marca, modelo, color, serie;
-        FilaRegistro(String[] a) {
-            rut=a[0]; dv=a[1]; nombre=a[2]; apellido=a[3]; carrera=a[4]; telefono=a[5]; correo=a[6];
-            tipo=a[7]; marca=a[8]; modelo=a[9]; color=a[10]; serie=a[11];
+
+        private final String rut, dv, nombre, apellido, carrera;
+        private final String telefono, correo, tipo, marca, modelo, color, serie;
+
+        public FilaRegistro(String[] a) {
+            rut = a[0];
+            dv = a[1];
+            nombre = a[2];
+            apellido = a[3];
+            carrera = a[4];
+            telefono = a[5];
+            correo = a[6];
+            tipo = a[7];
+            marca = a[8];
+            modelo = a[9];
+            color = a[10];
+            serie = a[11];
         }
-        public String getRut(){return rut;} public String getNombre(){return nombre;}
-        public String getApellido(){return apellido;} public String getCarrera(){return carrera;}
-        public String getTipo(){return tipo;} public String getMarca(){return marca;}
-        public String getModelo(){return modelo;} public String getSerie(){return serie;}
+
+        public String getRut() { return rut; }
+        public String getDv() { return dv; }
+        public String getNombre() { return nombre; }
+        public String getApellido() { return apellido; }
+        public String getCarrera() { return carrera; }
+        public String getTelefono() { return telefono; }
+        public String getCorreo() { return correo; }
+        public String getTipo() { return tipo; }
+        public String getMarca() { return marca; }
+        public String getModelo() { return modelo; }
+        public String getColor() { return color; }
+        public String getSerie() { return serie; }
     }
 }
