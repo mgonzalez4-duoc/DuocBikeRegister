@@ -22,7 +22,8 @@ public class RegistroAccesoDAO {
         String sql = "INSERT INTO registros_acceso (vehiculo_id, fecha_ingreso) VALUES (?, ?)";
 
         try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
+             PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
             ps.setInt(1, registro.getVehiculo().getId());
             ps.setTimestamp(2, Timestamp.valueOf(registro.getFechaIngreso()));
             ps.executeUpdate();

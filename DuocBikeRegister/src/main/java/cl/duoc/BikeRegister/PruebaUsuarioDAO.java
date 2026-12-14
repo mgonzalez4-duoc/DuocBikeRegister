@@ -3,8 +3,7 @@ package cl.duoc.BikeRegister;
 import cl.duoc.BikeRegister.Repository.UsuarioDAO;
 import cl.duoc.BikeRegister.model.Usuario;
 
-// Crea un usuario de prueba, útil para probar conexion y escritura en BB.DD
-
+// Crea un usuario de prueba, útil para probar conexión y escritura en BB.DD.
 
 public class PruebaUsuarioDAO {
 
@@ -25,6 +24,7 @@ public class PruebaUsuarioDAO {
         try {
             dao.registrar(usuario);
             System.out.println("Usuario registrado correctamente");
+
         } catch (Exception e) {
             System.out.println("No se pudo registrar el usuario");
             e.printStackTrace();

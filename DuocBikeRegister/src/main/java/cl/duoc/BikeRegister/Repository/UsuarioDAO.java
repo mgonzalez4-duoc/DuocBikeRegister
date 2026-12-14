@@ -32,7 +32,6 @@ public class UsuarioDAO {
     public Usuario buscarPorRut(String rut) throws SQLException{
         String sql = "SELECT rut, dv, nombre, apellido, carrera, telefono, correo " +
                 "FROM usuarios WHERE rut = ?";
-
         try(Connection conexion = ConexionBD.conectar();
             PreparedStatement ps = conexion.prepareStatement(sql)){
             ps.setString(1, rut);
