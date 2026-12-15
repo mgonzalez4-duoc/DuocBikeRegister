@@ -2,8 +2,9 @@ package cl.duoc.BikeRegister.model;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
-public class RegistroAcceso {
+public class RegistroAcceso implements Exportable {
 
     private int id;
     private Vehiculo vehiculo;
@@ -60,4 +61,41 @@ public class RegistroAcceso {
     public void setFechaSalida(LocalDateTime fechaSalida){
         this.fechaSalida = fechaSalida;
     }
+
+    // Metodos de la interfaz Exportable
+
+    @Override
+    public String[] encabezados() {
+        return new String[] {
+                "ID", "RUT dueño", "Vehículo", "N° serie",
+                "Ingreso", "Salida", "Estado"
+        };
+    }
+
+    @Override
+    public String[] valores() {
+        DateTimeFormatter formato =
+                DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+
+        String salida = "";
+        String estado = "Dentro";
+
+        if (fechaSalida != null) {
+            salida = fechaSalida.format(formato);
+            estado = "Salió";
+        }
+
+        return new String[] {
+                String.valueOf(id),
+                vehiculo.getRutUsuario(),
+                vehiculo.getTipo() + " " +
+                        vehiculo.getMarca() + " " +
+                        vehiculo.getModelo(),
+                vehiculo.getNumeroSerie(),
+                fechaIngreso.format(formato),
+                salida,
+                estado
+        };
+    }
 }
+

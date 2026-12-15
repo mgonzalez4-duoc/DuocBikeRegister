@@ -93,32 +93,37 @@ public class Usuario implements Exportable {
         return nombre + " " + apellido;
     }
 
-    @Override
-    public String exportarCSV() {
 
-        return escaparCSV(rut) + ";" +
-                escaparCSV(dv) + ";" +
-                escaparCSV(nombre) + ";" +
-                escaparCSV(apellido) + ";" +
-                escaparCSV(carrera) + ";" +
-                escaparCSV(telefono) + ";" +
-                escaparCSV(correo);
-    }
-
-    private String escaparCSV(String valor) {
-
-        if (valor == null) {
-            return "";
-        }
-
-        return "\"" + valor.replace("\"", "\"\"") + "\"";
-    }
 
     @Override
     public String toString() {
         return getRutFormateado() + " - " + getNombreCompleto();
     }
 
+// Metodos de la interfaz Exportable
 
+    @Override
+    public String[] encabezados() {
+        return new String[] {
+                "RUT", "Nombre", "Apellido", "Carrera", "Teléfono", "Correo"
+        };
+    }
+
+    @Override
+    public String[] valores() {
+        String tel = telefono;
+        if (tel == null) {
+            tel = "";
+        }
+
+        String mail = correo;
+        if (mail == null) {
+            mail = "";
+        }
+
+        return new String[] {
+                getRutFormateado(), nombre, apellido, carrera, tel, mail
+        };
+    }
 
 }
