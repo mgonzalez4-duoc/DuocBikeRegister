@@ -40,7 +40,7 @@ public class RegistroAccesoDAO {
         String sql = "UPDATE registros_acceso SET fecha_salida = ? WHERE id = ?";
 
         try(Connection conexion = ConexionBD.conectar();
-        PreparedStatement ps = conexion.prepareStatement(sql)){
+            PreparedStatement ps = conexion.prepareStatement(sql)){
             ps.setTimestamp(1, Timestamp.valueOf(fechaSalida));
             ps.setInt(2, idRegistro);
             int filas = ps.executeUpdate();
@@ -50,7 +50,7 @@ public class RegistroAccesoDAO {
 
     public RegistroAcceso buscarAbiertoPorVehiculo(int idVehiculo) throws SQLException{
         String sql = "SELECT id, vehiculo_id, fecha_ingreso, fecha_salida " +
-                     "FROM registros_acceso WHERE vehiculo_id = ? AND fecha_salida IS NULL";
+                "FROM registros_acceso WHERE vehiculo_id = ? AND fecha_salida IS NULL";
 
         try(Connection conexion = ConexionBD.conectar();
             PreparedStatement ps = conexion.prepareStatement(sql)){
@@ -66,10 +66,10 @@ public class RegistroAccesoDAO {
 
     public RegistroAcceso buscarAbiertoPorUsuario(String rutUsuario) throws SQLException{
         String sql = "SELECT r.id, r.vehiculo_id, r.fecha_ingreso, r.fecha_salida " +
-                     "FROM registros_acceso r JOIN vehiculos v ON v.id = r.vehiculo_id " +
-                     "WHERE v.rut_usuario = ? AND r.fecha_salida IS NULL";
+                "FROM registros_acceso r JOIN vehiculos v ON v.id = r.vehiculo_id " +
+                "WHERE v.rut_usuario = ? AND r.fecha_salida IS NULL";
         try(Connection conexion = ConexionBD.conectar();
-        PreparedStatement ps = conexion.prepareStatement(sql)){
+            PreparedStatement ps = conexion.prepareStatement(sql)){
             ps.setString(1, rutUsuario);
 
             try(ResultSet rs = ps.executeQuery()){
@@ -133,5 +133,74 @@ public class RegistroAccesoDAO {
             registro.setFechaSalida(salida.toLocalDateTime());
         }
         return registro;
+    }
+
+    // ===== Etapa 8: consultas para el Inicio (dashboard) =====
+
+    // Cuantos vehiculos de un tipo estan dentro ahora ("Bicicleta" o "Scooter")
+    public int contarAbiertosPorTipo(String tipo) throws SQLException {
+
+        String sql = "SELECT COUNT(r.id) FROM registros_acceso r " +
+                "JOIN vehiculos v ON v.id = r.vehiculo_id " +
+                "WHERE r.fecha_salida IS NULL AND v.tipo = ?";
+
+        try (Connection conexion = ConexionBD.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+
+            sentencia.setString(1, tipo);
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                resultado.next();
+                return resultado.getInt(1);
+            }
+        }
+    }
+
+    // Cuantos ingresos hubo desde una fecha y hora (por ejemplo, hoy a las 00:00)
+    public int contarIngresosDesde(LocalDateTime desde) throws SQLException {
+        return contarDesde("SELECT COUNT(id) FROM registros_acceso WHERE fecha_ingreso >= ?", desde);
+    }
+
+    // Cuantas salidas hubo desde una fecha y hora
+    public int contarSalidasDesde(LocalDateTime desde) throws SQLException {
+        return contarDesde("SELECT COUNT(id) FROM registros_acceso WHERE fecha_salida >= ?", desde);
+    }
+
+    // Las ultimas visitas que tuvieron movimiento (ingreso o salida), la mas nueva primero
+    public List<RegistroAcceso> listarRecientes(int cantidad) throws SQLException {
+
+        List<RegistroAcceso> lista = new ArrayList<>();
+        // Si la visita ya salio, su ultimo movimiento es la salida; si no, el ingreso
+        String sql = "SELECT id, vehiculo_id, fecha_ingreso, fecha_salida " +
+                "FROM registros_acceso " +
+                "ORDER BY COALESCE(fecha_salida, fecha_ingreso) DESC LIMIT ?";
+
+        try (Connection conexion = ConexionBD.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+
+            sentencia.setInt(1, cantidad);
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
+                    lista.add(crearRegistro(resultado));
+                }
+            }
+        }
+        return lista;
+    }
+
+    // Ejecuta un COUNT que recibe una fecha como parametro
+    private int contarDesde(String sql, LocalDateTime desde) throws SQLException {
+
+        try (Connection conexion = ConexionBD.conectar();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+
+            sentencia.setTimestamp(1, Timestamp.valueOf(desde));
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                resultado.next();
+                return resultado.getInt(1);
+            }
+        }
     }
 }
