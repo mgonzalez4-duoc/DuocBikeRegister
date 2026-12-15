@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.BikeRegister.controller.HistorialController" styleClass="contenido">
+
+    <HBox alignment="CENTER_LEFT">
+        <VBox spacing="2">
+            <Label text="Historial de accesos" styleClass="titulo-vista"/>
+            <Label text="Todas las visitas registradas: una fila por cada ingreso, con su salida" styleClass="subtitulo-vista"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="exportarBoton" text="Exportar…" styleClass="boton-primario" onAction="#exportar"/>
+    </HBox>
+
+    <VBox styleClass="tarjeta-tabla" VBox.vgrow="ALWAYS">
+
+        <!-- Filtros -->
+        <HBox styleClass="cabecera" spacing="12" alignment="BOTTOM_LEFT">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="Buscar" styleClass="etiqueta-campo"/>
+                <TextField fx:id="buscarField" promptText="RUT, nombre o n° de serie" onAction="#filtrar"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Desde" styleClass="etiqueta-campo"/>
+                <DatePicker fx:id="desdePicker" prefWidth="150"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Hasta" styleClass="etiqueta-campo"/>
+                <DatePicker fx:id="hastaPicker" prefWidth="150"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Estado" styleClass="etiqueta-campo"/>
+                <ComboBox fx:id="estadoCombo" prefWidth="150"/>
+            </VBox>
+            <Button text="Filtrar" styleClass="boton-secundario" onAction="#filtrar"/>
+            <Button text="Limpiar" styleClass="boton-secundario" onAction="#limpiarFiltros"/>
+        </HBox>
+
+        <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50" minWidth="46" styleClass="columna-suave"/>
+                <TableColumn fx:id="colEstudiante" text="ESTUDIANTE" prefWidth="200"/>
+                <TableColumn fx:id="colVehiculo" text="VEHÍCULO" prefWidth="220"/>
+                <TableColumn fx:id="colIngreso" text="INGRESO" prefWidth="90"/>
+                <TableColumn fx:id="colSalida" text="SALIDA" prefWidth="90"/>
+                <TableColumn fx:id="colDuracion" text="DURACIÓN" prefWidth="110" styleClass="columna-suave"/>
+                <TableColumn fx:id="colEstado" text="ESTADO" prefWidth="130"/>
+            </columns>
+            <placeholder>
+                <Label text="No hay visitas que coincidan con los filtros."/>
+            </placeholder>
+        </TableView>
+
+        <!-- Pie: cantidad y paginas -->
+        <HBox styleClass="pie" spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="conteoLabel" styleClass="texto-suave"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="mensajeLabel" visible="false" managed="false"/>
+            <Button fx:id="anteriorBoton" text="Anterior" styleClass="boton-secundario" onAction="#paginaAnterior"/>
+            <Button fx:id="siguienteBoton" text="Siguiente" styleClass="boton-secundario" onAction="#paginaSiguiente"/>
+        </HBox>
+    </VBox>
+
+</VBox>

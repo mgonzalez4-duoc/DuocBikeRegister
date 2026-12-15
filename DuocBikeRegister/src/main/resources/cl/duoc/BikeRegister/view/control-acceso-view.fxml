@@ -1,108 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.BikeRegister.controller.ControlAccesoController">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.BikeRegister.controller.ControlAccesoController" styleClass="contenido">
 
-    <top>
-        <VBox spacing="6" styleClass="panel-formulario">
-            <padding>
-                <Insets top="18" right="20" bottom="18" left="20"/>
-            </padding>
+    <VBox spacing="2">
+        <Label text="Control de acceso" styleClass="titulo-vista"/>
+        <Label text="Busca al estudiante, elige su vehículo y registra el ingreso o la salida" styleClass="subtitulo-vista"/>
+    </VBox>
 
-            <Label text="DuocBikeRegister" styleClass="titulo"/>
-            <Label text="Control de ingreso y salida de vehículos"/>
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Columna izquierda: busqueda y ficha -->
+        <VBox spacing="16" HBox.hgrow="ALWAYS" prefWidth="560">
+
+            <VBox styleClass="tarjeta">
+                <Label text="RUT del estudiante o número de serie del vehículo" styleClass="texto-fuerte"/>
+                <HBox spacing="10">
+                    <TextField fx:id="busquedaField" promptText="Ej. 12.345.678-5 o TRK-2024-001"
+                               HBox.hgrow="ALWAYS" onAction="#buscar"/>
+                    <Button text="Buscar" styleClass="boton-primario" onAction="#buscar"/>
+                </HBox>
+                <Label text="El RUT se valida al buscar (dígito verificador)" styleClass="tarjeta-detalle"/>
+            </VBox>
+
+            <VBox styleClass="tarjeta" spacing="14" VBox.vgrow="ALWAYS">
+                <HBox spacing="14" alignment="CENTER_LEFT">
+                    <Label fx:id="avatarLabel" styleClass="avatar" text="?"/>
+                    <VBox spacing="2">
+                        <Label fx:id="nombreLabel" text="Sin estudiante" styleClass="nombre-ficha"/>
+                        <Label fx:id="datosLabel" text="Busca por RUT o número de serie" styleClass="texto-suave"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="estadoChip" visible="false"/>
+                </HBox>
+
+                <Label fx:id="vehiculosTituloLabel" text="Vehículos registrados" styleClass="texto-fuerte"/>
+                <!-- El controlador crea una tarjeta seleccionable por cada vehiculo -->
+                <VBox fx:id="vehiculosCaja" spacing="10"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label fx:id="mensajeLabel" visible="false" managed="false" wrapText="true" maxWidth="Infinity"/>
+                <HBox spacing="14">
+                    <Button fx:id="ingresoBoton" text="Registrar INGRESO" styleClass="boton-ingreso"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" disable="true" onAction="#registrarIngreso"/>
+                    <Button fx:id="salidaBoton" text="Registrar SALIDA" styleClass="boton-salida"
+                            maxWidth="Infinity" HBox.hgrow="ALWAYS" disable="true" onAction="#registrarSalida"/>
+                </HBox>
+            </VBox>
         </VBox>
-    </top>
 
-    <center>
-        <VBox spacing="18" styleClass="panel-tabla">
-            <padding>
-                <Insets top="25" right="30" bottom="25" left="30"/>
-            </padding>
-
-            <Label text="Control de Acceso" styleClass="seccion"/>
-
-            <Label text="Ingresa el número de serie del vehículo:"/>
-
-            <HBox spacing="10">
-                <TextField fx:id="serieField"
-                           promptText="Número de serie"
-                           HBox.hgrow="ALWAYS"/>
-
-                <Button text="Buscar vehículo"
-                        onAction="#buscarVehiculo"
-                        styleClass="boton-primario"/>
+        <!-- Columna derecha: vehiculos que estan dentro ahora -->
+        <VBox styleClass="tarjeta-tabla" HBox.hgrow="ALWAYS" prefWidth="440" minWidth="380">
+            <HBox styleClass="cabecera" alignment="CENTER_LEFT">
+                <Label text="Vehículos dentro ahora" styleClass="titulo-seccion"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="contadorLabel" styleClass="texto-fuerte"/>
             </HBox>
-
-            <Separator/>
-
-            <Label text="Información del vehículo" styleClass="seccion"/>
-
-            <GridPane hgap="15" vgap="12">
-
-                <Label text="Propietario:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                <Label fx:id="propietarioLabel" text="Sin información"
-                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-
-                <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                <Label fx:id="rutLabel" text="Sin información"
-                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-
-                <Label text="Tipo de vehículo:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                <Label fx:id="tipoLabel" text="Sin información"
-                       GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-
-                <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                <Label fx:id="marcaLabel" text="Sin información"
-                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-
-                <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-                <Label fx:id="modeloLabel" text="Sin información"
-                       GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-
-                <Label text="Color:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
-                <Label fx:id="colorLabel" text="Sin información"
-                       GridPane.columnIndex="1" GridPane.rowIndex="5"/>
-
-                <Label text="Número de serie:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
-                <Label fx:id="numeroSerieLabel" text="Sin información"
-                       GridPane.columnIndex="1" GridPane.rowIndex="6"/>
-
-            </GridPane>
-
-            <Separator/>
-
-            <Label text="Estado de acceso" styleClass="seccion"/>
-
-            <Label fx:id="estadoLabel"
-                   text="Busca un vehículo para comenzar."
-                   wrapText="true"/>
-
-            <HBox spacing="12">
-                <Button fx:id="ingresoButton"
-                        text="Registrar ingreso"
-                        onAction="#registrarIngreso"
-                        styleClass="boton-primario"
-                        disable="true"/>
-
-                <Button fx:id="salidaButton"
-                        text="Registrar salida"
-                        onAction="#registrarSalida"
-                        disable="true"/>
-            </HBox>
-
-            <Separator/>
-
-            <HBox spacing="10">
-                <Button text="Volver al listado"
-                        onAction="#volverListado"/>
-            </HBox>
-
+            <TableView fx:id="dentroTabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colIngreso" text="INGRESO" prefWidth="70" minWidth="64" styleClass="columna-suave"/>
+                    <TableColumn fx:id="colDentro" text="ESTUDIANTE Y VEHÍCULO" prefWidth="230" minWidth="160"/>
+                    <TableColumn fx:id="colAccion" text="" prefWidth="100" minWidth="96"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay vehículos dentro."/>
+                </placeholder>
+            </TableView>
         </VBox>
-    </center>
+    </HBox>
 
-</BorderPane>
+</VBox>
