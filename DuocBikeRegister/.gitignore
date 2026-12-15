@@ -45,3 +45,6 @@ target/
 *.iml
 *.db
 /.claude/
+# Archivos generados por las pruebas de exportacion
+*.csv
+*.json
