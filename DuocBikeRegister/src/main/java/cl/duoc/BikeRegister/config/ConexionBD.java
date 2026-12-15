@@ -13,28 +13,8 @@ public class ConexionBD {
 
     private static final String PASSWORD = "";
 
-    public static Connection conectar() {
-
-        Connection conexion = null;
-
-        try {
-
-            conexion = DriverManager.getConnection(
-                    URL,
-                    USER,
-                    PASSWORD
-            );
-
-            System.out.println("Conexion exitosa a MySQL");
-
-        } catch (SQLException e) {
-
-            System.out.println("Error al conectar con MySQL");
-            e.printStackTrace();
-
-        }
-
-        return conexion;
+    public static Connection conectar() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 
     public static String obtenerUsuario() {
