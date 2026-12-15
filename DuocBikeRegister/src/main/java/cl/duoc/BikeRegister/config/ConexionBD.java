@@ -11,7 +11,7 @@ public class ConexionBD {
 
     private static final String USER = "root";
 
-    private static final String PASSWORD = ""; //
+    private static final String PASSWORD = "Genius13&"; //
 
     public static Connection conectar() {
 
@@ -35,5 +35,13 @@ public class ConexionBD {
         }
 
         return conexion;
+    }
+
+    public static String obtenerUsuario() {
+        return USER;
+    }
+
+    public static String obtenerPassword() {
+        return PASSWORD;
     }
 }

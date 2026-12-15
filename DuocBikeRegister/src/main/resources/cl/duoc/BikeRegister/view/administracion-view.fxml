@@ -106,6 +106,12 @@
 
                 <Button text="Volver al listado"
                         onAction="#abrirListado"/>
+                <Button text="Generar respaldo de base de datos"
+                        onAction="#generarRespaldo"
+                        styleClass="boton-primario"/>
+                <Button text="Exportar datos a CSV"
+                        onAction="#exportarCSV"
+                        styleClass="boton-primario"/>
 
                 <Button text="Volver al registro"
                         onAction="#abrirRegistro"/>

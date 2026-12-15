@@ -14,6 +14,14 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import cl.duoc.BikeRegister.util.RespaldoBD;
+
+import javafx.stage.FileChooser;
+import java.io.File;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import cl.duoc.BikeRegister.util.ExportadorCSV;
 
 import java.sql.SQLException;
 
@@ -166,6 +174,126 @@ public class AdministracionController {
             estadoLabel.setText("Error inesperado: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+    @FXML
+    private void generarRespaldo() {
+
+        FileChooser selector = new FileChooser();
+
+        selector.setTitle("Guardar respaldo de la base de datos");
+
+        selector.setInitialFileName(
+                "respaldo_duoc_bike_register_" +
+                        LocalDateTime.now().format(
+                                DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
+                        ) + ".sql"
+        );
+
+        selector.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Archivo SQL", "*.sql")
+        );
+
+        File archivo = selector.showSaveDialog(
+                estadoLabel.getScene().getWindow()
+        );
+
+        if (archivo == null) {
+            return;
+        }
+
+        try {
+
+            RespaldoBD.generarRespaldo(Path.of(archivo.getAbsolutePath()));
+
+            estadoLabel.setText("Respaldo generado correctamente.");
+
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Respaldo exitoso");
+            alerta.setHeaderText("Copia de seguridad creada");
+            alerta.setContentText(
+                    "El respaldo de la base de datos se guardó en:\n" +
+                            archivo.getAbsolutePath()
+            );
+            alerta.showAndWait();
+
+        } catch (Exception e) {
+
+            estadoLabel.setText("Error al generar el respaldo.");
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error de respaldo");
+            alerta.setHeaderText("No se pudo generar la copia de seguridad");
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void exportarCSV() {
+
+        ChoiceDialog<String> dialogo = new ChoiceDialog<>(
+                "usuarios",
+                "usuarios",
+                "vehiculos",
+                "registros_acceso"
+        );
+
+        dialogo.setTitle("Exportar datos");
+        dialogo.setHeaderText("Selecciona los datos que deseas exportar");
+        dialogo.setContentText("Tabla:");
+
+        dialogo.showAndWait().ifPresent(tabla -> {
+
+            FileChooser selector = new FileChooser();
+
+            selector.setTitle("Guardar archivo CSV");
+            selector.setInitialFileName(tabla + ".csv");
+
+            selector.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter("Archivo CSV", "*.csv")
+            );
+
+            File archivo = selector.showSaveDialog(
+                    estadoLabel.getScene().getWindow()
+            );
+
+            if (archivo == null) {
+                return;
+            }
+
+            try {
+
+                ExportadorCSV.exportarTabla(
+                        tabla,
+                        Path.of(archivo.getAbsolutePath())
+                );
+
+                estadoLabel.setText(
+                        "Exportación de " + tabla + " completada."
+                );
+
+                Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+                alerta.setTitle("Exportación exitosa");
+                alerta.setHeaderText("Archivo CSV generado");
+                alerta.setContentText(
+                        "Se guardó correctamente:\n" +
+                                archivo.getAbsolutePath()
+                );
+                alerta.showAndWait();
+
+            } catch (Exception e) {
+
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setTitle("Error de exportación");
+                alerta.setHeaderText("No se pudo exportar la información");
+                alerta.setContentText(e.getMessage());
+                alerta.showAndWait();
+
+                e.printStackTrace();
+            }
+        });
     }
 
     @FXML

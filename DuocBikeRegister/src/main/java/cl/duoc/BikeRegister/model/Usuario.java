@@ -1,6 +1,6 @@
 package cl.duoc.BikeRegister.model;
 
-public class Usuario {
+public class Usuario implements Exportable {
     // Atributos de la clase
     private String rut;
     private String dv;
@@ -91,6 +91,27 @@ public class Usuario {
 
     public String getNombreCompleto(){
         return nombre + " " + apellido;
+    }
+
+    @Override
+    public String exportarCSV() {
+
+        return escaparCSV(rut) + ";" +
+                escaparCSV(dv) + ";" +
+                escaparCSV(nombre) + ";" +
+                escaparCSV(apellido) + ";" +
+                escaparCSV(carrera) + ";" +
+                escaparCSV(telefono) + ";" +
+                escaparCSV(correo);
+    }
+
+    private String escaparCSV(String valor) {
+
+        if (valor == null) {
+            return "";
+        }
+
+        return "\"" + valor.replace("\"", "\"\"") + "\"";
     }
 
     @Override
