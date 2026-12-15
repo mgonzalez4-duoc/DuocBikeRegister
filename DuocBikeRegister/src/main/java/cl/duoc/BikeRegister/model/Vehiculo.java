@@ -32,27 +32,7 @@ public abstract class Vehiculo implements Exportable {
     // Devuelve la descripción completa del vehiculo
     public abstract String describir();
 
-    @Override
-    public String exportarCSV() {
 
-        return getId() + ";" +
-                escaparCSV(rutUsuario) + ";" +
-                escaparCSV(getTipo()) + ";" +
-                escaparCSV(marca) + ";" +
-                escaparCSV(modelo) + ";" +
-                escaparCSV(color) + ";" +
-                escaparCSV(numeroSerie) + ";" +
-                escaparCSV(getDetalle());
-    }
-
-    private String escaparCSV(String valor) {
-
-        if (valor == null) {
-            return "";
-        }
-
-        return "\"" + valor.replace("\"", "\"\"") + "\"";
-    }
 
 
     // Getters & Setters
@@ -102,5 +82,30 @@ public abstract class Vehiculo implements Exportable {
     @Override
     public String toString() {
         return describir();
+    }
+
+    // Metodos de la interfaz Exportable.
+    // Se escriben una sola vez aqui y sirven para Bicicleta y Scooter.
+
+    @Override
+    public String[] encabezados() {
+        return new String[] {
+                "ID", "RUT dueño", "Tipo", "Marca",
+                "Modelo", "Color", "N° serie", "Detalle"
+        };
+    }
+
+    @Override
+    public String[] valores() {
+        return new String[] {
+                String.valueOf(id),
+                rutUsuario,
+                getTipo(),
+                marca,
+                modelo,
+                color,
+                numeroSerie,
+                getDetalle()
+        };
     }
 }
