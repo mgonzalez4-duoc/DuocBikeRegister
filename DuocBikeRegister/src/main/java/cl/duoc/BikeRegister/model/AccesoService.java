@@ -68,4 +68,9 @@ public class AccesoService {
     public int estacionamientosDisponibles() throws SQLException {
         return Configuracion.CAPACIDAD_ESTACIONAMIENTOS - accesoDAO.contarAbiertos();
     }
+
+    // true si el vehiculo tiene una visita abierta (esta dentro del recinto)
+    public boolean estaDentro(int idVehiculo) throws SQLException {
+        return accesoDAO.buscarAbiertoPorVehiculo(idVehiculo) != null;
+    }
 }

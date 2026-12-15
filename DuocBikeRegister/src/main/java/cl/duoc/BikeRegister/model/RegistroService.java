@@ -124,4 +124,18 @@ public class RegistroService {
     private boolean estaVacio(String texto) {
         return texto == null || texto.trim().isEmpty();
     }
+
+    // Busca un vehiculo por su numero de serie (vista Control de acceso)
+    public Vehiculo buscarVehiculoPorSerie(String numeroSerie) throws SQLException {
+        return vehiculoDAO.buscarPorSerie(numeroSerie);
+    }
+
+    // Devuelve "Nombre Apellido" del estudiante. Si no lo encuentra, devuelve el rut.
+    public String nombreEstudiante(String rut) throws SQLException {
+        Usuario usuario = usuarioDAO.buscarPorRut(rut);
+        if (usuario == null) {
+            return rut;
+        }
+        return usuario.getNombreCompleto();
+    }
 }
