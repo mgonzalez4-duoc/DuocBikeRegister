@@ -22,7 +22,7 @@ public class VehiculoDAO {
 
         String sql = "INSERT INTO vehiculos " +
                      "(rut_usuario, tipo, marca, modelo, color, numero_serie, aro, es_electrico) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = ConexionBD.conectar();
              PreparedStatement ps = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -39,9 +39,7 @@ public class VehiculoDAO {
 
             try(ResultSet claves = ps.getGeneratedKeys()) {
                 if (claves.next()) {
-                    if (claves.next()) {
-                        vehiculo.setId(claves.getInt(1));
-                    }
+                    vehiculo.setId(claves.getInt(1));
                 }
             }
 
@@ -166,7 +164,7 @@ public class VehiculoDAO {
             ps.setNull(fila + 1, Types.BOOLEAN);
         } else{
             Scooter scooter = (Scooter) vehiculo;
-            ps.setNull(fila + 1, Types.DECIMAL);
+            ps.setNull(fila, Types.DECIMAL);
             ps.setBoolean(fila + 1, scooter.isEsElectrico());
         }
     }

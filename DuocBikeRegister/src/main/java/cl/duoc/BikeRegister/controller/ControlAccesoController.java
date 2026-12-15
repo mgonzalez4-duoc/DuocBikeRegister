@@ -94,7 +94,7 @@ public class ControlAccesoController {
             colorLabel.setText(vehiculoActual.getColor());
             numeroSerieLabel.setText(vehiculoActual.getNumeroSerie());
 
-            registroActual = accesoDAO.buscarAbiertoPorvehiculo(
+            registroActual = accesoDAO.buscarAbiertoPorVehiculo(
                     vehiculoActual.getId()
             );
 

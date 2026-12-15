@@ -48,7 +48,7 @@ public class RegistroAccesoDAO {
         }
     }
 
-    public RegistroAcceso buscarAbiertoPorvehiculo(int idVehiculo) throws SQLException{
+    public RegistroAcceso buscarAbiertoPorVehiculo(int idVehiculo) throws SQLException{
         String sql = "SELECT id, vehiculo_id, fecha_ingreso, fecha_salida " +
                      "FROM registros_acceso WHERE vehiculo_id = ? AND fecha_salida IS NULL";
 

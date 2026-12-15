@@ -33,7 +33,7 @@ public class Bicicleta extends Vehiculo {
 
     @Override
     public String describir() {
-        return "Bicicleta" + getMarca() + " " + getModelo() + ", color " + getColor() + ", aro " + aro + "(serie " + getNumeroSerie() + ")";
+        return "Bicicleta " + getMarca() + " - " + getModelo() + ", color: " + getColor() + ", aro: " + aro + " (serie " + getNumeroSerie() + ")";
     }
 
 }
