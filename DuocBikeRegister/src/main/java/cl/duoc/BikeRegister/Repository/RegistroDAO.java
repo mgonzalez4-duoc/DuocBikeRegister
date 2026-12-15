@@ -3,6 +3,8 @@ package cl.duoc.BikeRegister.Repository;
 import cl.duoc.BikeRegister.config.ConexionBD;
 import cl.duoc.BikeRegister.model.Usuario;
 import cl.duoc.BikeRegister.model.Vehiculo;
+import cl.duoc.BikeRegister.model.Bicicleta;
+import cl.duoc.BikeRegister.model.Scooter;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,13 +12,22 @@ import java.util.List;
 public class RegistroDAO {
     public boolean registrarCompleto(Usuario u, Vehiculo v) throws SQLException {
         String sqlU = "INSERT INTO usuarios (rut,dv,nombre,apellido,carrera,telefono,correo) VALUES (?,?,?,?,?,?,?)";
-        String sqlV = "INSERT INTO vehiculos (rut_usuario,tipo,marca,modelo,color,numero_serie) VALUES (?,?,?,?,?,?)";
+        String sqlV = "INSERT INTO vehiculos (rut_usuario,tipo,marca,modelo,color,numero_serie,aro,es_electrico) VALUES (?,?,?,?,?,?,?,?)";
         try (Connection c = ConexionBD.conectar()) {
             if (c == null) throw new SQLException("No fue posible conectar con MySQL.");
             c.setAutoCommit(false);
             try (PreparedStatement pu = c.prepareStatement(sqlU); PreparedStatement pv = c.prepareStatement(sqlV)) {
                 pu.setString(1,u.getRut()); pu.setString(2,u.getDv()); pu.setString(3,u.getNombre()); pu.setString(4,u.getApellido()); pu.setString(5,u.getCarrera()); pu.setString(6,u.getTelefono()); pu.setString(7,u.getCorreo()); pu.executeUpdate();
-                pv.setString(1,u.getRut()); pv.setString(2,v.getTipo()); pv.setString(3,v.getMarca()); pv.setString(4,v.getModelo()); pv.setString(5,v.getColor()); pv.setString(6,v.getNumeroSerie()); pv.executeUpdate();
+                pv.setString(1,u.getRut()); pv.setString(2,v.getTipo()); pv.setString(3,v.getMarca()); pv.setString(4,v.getModelo()); pv.setString(5,v.getColor()); pv.setString(6,v.getNumeroSerie());
+                // aro (posicion 7) solo para bicicletas; es_electrico (posicion 8) solo para scooters
+                if (v instanceof Bicicleta) {
+                    pv.setDouble(7, ((Bicicleta) v).getAro());
+                    pv.setNull(8, Types.BOOLEAN);
+                } else {
+                    pv.setNull(7, Types.DECIMAL);
+                    pv.setBoolean(8, ((Scooter) v).isEsElectrico());
+                }
+                pv.executeUpdate();
                 c.commit(); return true;
             } catch (SQLException ex) { c.rollback(); throw ex; }
         }

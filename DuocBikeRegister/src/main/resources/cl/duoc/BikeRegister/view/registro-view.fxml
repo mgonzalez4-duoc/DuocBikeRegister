@@ -85,6 +85,10 @@
 
                         <Label text="N° de serie" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                         <TextField fx:id="serieField" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+                        <Label text="Aro (12 a 29)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="aroField" promptText="Ej. 26 o 27.5" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <CheckBox fx:id="electricoCheck" text="Es eléctrico" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
                     </GridPane>
 
                     <HBox spacing="10">

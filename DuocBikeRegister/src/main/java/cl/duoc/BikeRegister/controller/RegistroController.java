@@ -26,6 +26,8 @@ public class RegistroController {
     @FXML private TextField marcaField, modeloField, colorField, serieField;
 
     @FXML private ComboBox<String> tipoCombo;
+    @FXML private TextField aroField;
+    @FXML private CheckBox electricoCheck;
     @FXML private Label estadoLabel;
 
     private final RegistroDAO dao = new RegistroDAO();
@@ -49,6 +51,15 @@ public class RegistroController {
         );
 
         tipoCombo.getSelectionModel().selectFirst();
+        // El aro solo aplica a bicicletas y "Es eléctrico" solo a scooters
+        tipoCombo.valueProperty().addListener((obs, antes, ahora) -> actualizarCamposTipo());
+        actualizarCamposTipo();
+    }
+
+    private void actualizarCamposTipo() {
+        boolean esBicicleta = "Bicicleta".equals(tipoCombo.getValue());
+        aroField.setDisable(!esBicicleta);
+        electricoCheck.setDisable(esBicicleta);
     }
 
     @FXML
@@ -64,9 +75,10 @@ public class RegistroController {
 
             dao.registrarCompleto(usuario, vehiculo);
 
+            limpiar();
+
             estado("Estudiante y vehículo registrados correctamente.", true);
 
-            limpiar();
 
         } catch (Exception e) {
             estado("Error al registrar: " + e.getMessage(), false);
@@ -147,6 +159,18 @@ public class RegistroController {
         if (!SERIE.matcher(serieField.getText().trim()).matches())
             return errorCampo("El número de serie debe tener entre 3 y 100 caracteres válidos.", serieField);
 
+        if ("Bicicleta".equals(tipoCombo.getValue())) {
+            if (vacio(aroField))
+                return errorCampo("Ingresa el aro de la bicicleta (entre 12 y 29).", aroField);
+            try {
+                double aro = Double.parseDouble(aroField.getText().trim().replace(",", "."));
+                if (aro < 12 || aro > 29)
+                    return errorCampo("El aro debe estar entre 12 y 29.", aroField);
+            } catch (NumberFormatException e) {
+                return errorCampo("El aro debe ser un número, por ejemplo 26 o 27.5.", aroField);
+            }
+        }
+
         return true;
     }
 
@@ -164,9 +188,16 @@ public class RegistroController {
 
     private Vehiculo leerVehiculo(String rut) {
 
-        Vehiculo vehiculo = "Scooter".equals(tipoCombo.getValue())
-                ? new Scooter()
-                : new Bicicleta();
+        Vehiculo vehiculo;
+        if ("Scooter".equals(tipoCombo.getValue())) {
+            Scooter scooter = new Scooter();
+            scooter.setEsElectrico(electricoCheck.isSelected());
+            vehiculo = scooter;
+        } else {
+            Bicicleta bicicleta = new Bicicleta();
+            bicicleta.setAro(Double.parseDouble(aroField.getText().trim().replace(",", ".")));
+            vehiculo = bicicleta;
+        }
 
         vehiculo.setRutUsuario(rut);
         vehiculo.setMarca(marcaField.getText().trim());
@@ -209,6 +240,8 @@ public class RegistroController {
         modeloField.clear();
         colorField.clear();
         serieField.clear();
+        aroField.clear();
+        electricoCheck.setSelected(false);
 
         tipoCombo.getSelectionModel().selectFirst();
 
