@@ -638,3 +638,9 @@
     -fx-shape: " ";
     -fx-padding: 0;
 }
+
+
+.caja-logo-imagen {                 /* cuando ya hay logo: sin fondo, para el logo blanco */
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 4 0;
+}
