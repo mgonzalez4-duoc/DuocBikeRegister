@@ -42,32 +42,32 @@ public class RegistroService {
     }
 
     public void eliminarUsuario(String rut) throws SQLException, BikeRegisterException {
-        // RN-10: no se elimina a alguien que esta dentro
+        // No se puede eliminar a alguien que se encuentre "dentro"
         if (accesoDAO.buscarAbiertoPorUsuario(rut) != null) {
             throw new ReglaNegocioException("No se puede eliminar: el estudiante está dentro del establecimiento.");
         }
         usuarioDAO.eliminar(rut);
     }
 
-    // ---------------------------------------------------------- VEHICULOS
+    // VEHICULOS
 
     public void registrarVehiculo(Vehiculo vehiculo) throws SQLException, BikeRegisterException {
         validarVehiculo(vehiculo);
 
-        // el dueño tiene que existir
+        // El dueño tiene que existir
         Usuario dueno = usuarioDAO.buscarPorRut(vehiculo.getRutUsuario());
         if (dueno == null) {
             throw new ReglaNegocioException("No existe un estudiante con RUT " + vehiculo.getRutUsuario() + ".");
         }
 
-        // RN-03: maximo de vehiculos por estudiante
+        // Implementa maximo de vehiculos por estudiante
         int cantidad = vehiculoDAO.contarPorUsuario(vehiculo.getRutUsuario());
         if (cantidad >= Configuracion.MAX_VEHICULOS_POR_USUARIO) {
             throw new ReglaNegocioException(dueno.getNombreCompleto() + " ya tiene " + cantidad
                     + " vehículos registrados. Debe eliminar uno antes de agregar otro.");
         }
 
-        // RN-04: el numero de serie no se puede repetir
+        // El numero de serie no se puede repetir
         if (vehiculoDAO.buscarPorSerie(vehiculo.getNumeroSerie()) != null) {
             throw new ReglaNegocioException("Ya existe un vehículo con el número de serie " + vehiculo.getNumeroSerie() + ".");
         }
@@ -89,7 +89,7 @@ public class RegistroService {
     }
 
     public void eliminarVehiculo(int id) throws SQLException, BikeRegisterException {
-        // RN-10: no se elimina un vehiculo que esta dentro
+        // No se puede eliminar un vehiculo que esta dentro
         if (accesoDAO.buscarAbiertoPorVehiculo(id) != null) {
             throw new ReglaNegocioException("No se puede eliminar: el vehículo está dentro del establecimiento.");
         }
@@ -99,7 +99,7 @@ public class RegistroService {
     // ------------------------------------------------------- VALIDACIONES
 
     private void validarUsuario(Usuario u) throws DatosInvalidosException {
-        // RN-01: el rut debe ser valido
+        // El rut debe ser valido
         if (!RutUtil.esValido(u.getRut(), u.getDv())) {
             throw new DatosInvalidosException("El RUT no es válido: revisa el dígito verificador.");
         }
