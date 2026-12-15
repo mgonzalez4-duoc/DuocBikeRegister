@@ -13,7 +13,7 @@ import java.util.List;
 public class UsuarioDAO {
 
     public void registrar (Usuario usuario) throws SQLException{
-        String sql = "INSERT INTO usuarios rut, dv, nombre, apellido, carrera, telefono, correo " +
+        String sql = "INSERT INTO usuarios (rut, dv, nombre, apellido, carrera, telefono, correo) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (Connection conexion = ConexionBD.conectar(); PreparedStatement ps = conexion.prepareStatement(sql)){
             ps.setString(1, usuario.getRut());
@@ -53,7 +53,7 @@ public class UsuarioDAO {
 
         String patron = "%" + filtro.trim() + "%";
 
-        String sql = "SELECT rut, nombre, apellido, carrera, telefono, correo " +
+        String sql = "SELECT rut, dv, nombre, apellido, carrera, telefono, correo " +
                      "FROM usuarios WHERE rut LIKE ? OR nombre LIKE ? OR apellido LIKE ? " +
                      "ORDER BY apellido, nombre";
 
