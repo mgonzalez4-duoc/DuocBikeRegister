@@ -111,5 +111,6 @@ public class PrincipalController {
         logo.setPreserveRatio(true);
         logo.setSmooth(true);
         cajaLogo.getChildren().setAll(logo);
+        cajaLogo.getStyleClass().add("caja-logo-imagen");
     }
 }

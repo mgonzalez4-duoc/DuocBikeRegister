@@ -1,66 +1,42 @@
 package cl.duoc.BikeRegister.model;
 
-import cl.duoc.BikeRegister.config.ConexionBD;
+import cl.duoc.BikeRegister.Repository.RegistroAccesoDAO;
+import cl.duoc.BikeRegister.config.Configuracion;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
+// Arma el resumen que muestra la vista Inicio
 public class DashboardService {
+
+    // Una visita abierta con mas de estas horas se muestra como "permanencia larga"
+    public static final int HORAS_PERMANENCIA_LARGA = 12;
+
+    private RegistroAccesoDAO accesoDAO = new RegistroAccesoDAO();
 
     public ResumenDashboard obtenerResumen() throws SQLException {
 
-        String sqlUsuarios =
-                "SELECT COUNT(DISTINCT u.rut) " +
-                "FROM usuarios u LEFT JOIN vehiculos v ON u.rut = v.rut_usuario";
+        // hoy a las 00:00
+        LocalDateTime inicioDelDia = LocalDate.now().atStartOfDay();
 
-        String sqlVehiculos =
-                "SELECT COUNT(v.id) " +
-                "FROM usuarios u JOIN vehiculos v ON u.rut = v.rut_usuario";
+        int bicicletas = accesoDAO.contarAbiertosPorTipo("Bicicleta");
+        int scooters = accesoDAO.contarAbiertosPorTipo("Scooter");
+        int ingresos = accesoDAO.contarIngresosDesde(inicioDelDia);
+        int salidas = accesoDAO.contarSalidasDesde(inicioDelDia);
+        List<RegistroAcceso> ultimos = accesoDAO.listarRecientes(6);
 
-        String sqlDentro =
-                "SELECT COUNT(DISTINCT r.vehiculo_id) " +
-                "FROM registros_acceso r " +
-                "JOIN vehiculos v ON r.vehiculo_id = v.id " +
-                "WHERE r.fecha_salida IS NULL";
-
-        String sqlIngresos =
-                "SELECT COUNT(r.id) " +
-                "FROM registros_acceso r " +
-                "JOIN vehiculos v ON r.vehiculo_id = v.id " +
-                "WHERE DATE(r.fecha_ingreso) = CURDATE()";
-
-        String sqlSalidas =
-                "SELECT COUNT(r.id) " +
-                "FROM registros_acceso r " +
-                "JOIN vehiculos v ON r.vehiculo_id = v.id " +
-                "WHERE r.fecha_salida IS NOT NULL " +
-                "AND DATE(r.fecha_salida) = CURDATE()";
-
-        try (Connection conexion = ConexionBD.conectar()) {
-
-            int usuarios = contar(conexion, sqlUsuarios);
-            int vehiculos = contar(conexion, sqlVehiculos);
-            int dentro = contar(conexion, sqlDentro);
-            int ingresos = contar(conexion, sqlIngresos);
-            int salidas = contar(conexion, sqlSalidas);
-
-            return new ResumenDashboard(
-                    usuarios, vehiculos, dentro, ingresos, salidas
-            );
-        }
-    }
-
-    private int contar(Connection conexion, String sql) throws SQLException {
-
-        try (PreparedStatement ps = conexion.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            if (rs.next()) {
-                return rs.getInt(1);
+        // Permanencias largas: se recorren las visitas abiertas y se guardan las que pasan el limite
+        List<RegistroAcceso> largas = new ArrayList<>();
+        for (RegistroAcceso registro : accesoDAO.listarAbiertos()) {
+            if (registro.getDuracion().toHours() >= HORAS_PERMANENCIA_LARGA) {
+                largas.add(registro);
             }
-            return 0;
         }
+
+        return new ResumenDashboard(bicicletas, scooters, Configuracion.CAPACIDAD_ESTACIONAMIENTOS,
+                ingresos, salidas, ultimos, largas);
     }
 }
