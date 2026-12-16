@@ -4,7 +4,7 @@ Aplicación de escritorio para el **control de acceso de bicicletas y scooters**
 
 Proyecto de examen de la asignatura **Desarrollo Orientado a Objetos**.
 
-![Pantalla de inicio](docs/inicio.png)
+![Pantalla de inicio](inicio.png)
 
 ## Integrantes
 
