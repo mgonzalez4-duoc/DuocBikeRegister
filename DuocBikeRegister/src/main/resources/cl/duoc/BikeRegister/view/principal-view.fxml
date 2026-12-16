@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Ventana principal: menu a la izquierda y, al centro, la vista elegida -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.BikeRegister.controller.PrincipalController">
+
+    <left>
+        <VBox styleClass="menu-lateral" prefWidth="266" minWidth="266">
+
+            <!-- Logo de la aplicacion y nombre -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <StackPane fx:id="logoApp" styleClass="logo-app"/>
+                <VBox>
+                    <Label text="DuocBikeRegister" styleClass="menu-titulo"/>
+                    <Label text="Control de portería" styleClass="menu-subtitulo"/>
+                </VBox>
+            </HBox>
+            <Region prefHeight="18" minHeight="18"/>
+
+            <Button fx:id="botonInicio" text="Inicio" styleClass="boton-menu" onAction="#mostrarInicio"/>
+            <Button fx:id="botonAcceso" text="Control de acceso" styleClass="boton-menu" onAction="#mostrarAcceso"/>
+            <Button fx:id="botonEstudiantes" text="Estudiantes y vehículos" styleClass="boton-menu" onAction="#mostrarEstudiantes"/>
+            <Button fx:id="botonHistorial" text="Historial de accesos" styleClass="boton-menu" onAction="#mostrarHistorial"/>
+
+            <!-- Espacio que empuja lo que sigue hacia abajo -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Label text="Institución" styleClass="menu-etiqueta"/>
+            <!-- El controlador pone aqui el logotipo (img/logo-duoc.png) si existe -->
+            <StackPane fx:id="cajaLogo" styleClass="caja-logo">
+                <Label text="Logotipo Duoc UC"/>
+            </StackPane>
+            <Region prefHeight="10" minHeight="10"/>
+            <Region styleClass="menu-separador"/>
+            <Region prefHeight="10" minHeight="10"/>
+
+            <Label text="Turno en curso" styleClass="menu-etiqueta"/>
+            <Label text="Guardia de portería" styleClass="menu-pie-texto"/>
+            <Label fx:id="fechaLabel" styleClass="menu-etiqueta"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contenido"/>
+    </center>
+
+</BorderPane>

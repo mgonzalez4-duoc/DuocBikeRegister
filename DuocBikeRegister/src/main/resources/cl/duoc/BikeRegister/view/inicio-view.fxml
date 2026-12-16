@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.BikeRegister.controller.InicioController" styleClass="contenido">
+
+    <!-- Encabezado -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <VBox spacing="2">
+            <Label text="Inicio" styleClass="titulo-vista"/>
+            <Label text="Resumen del estacionamiento en este momento" styleClass="subtitulo-vista"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualizar" styleClass="boton-secundario" onAction="#actualizar"/>
+        <Button fx:id="registrarBoton" text="Registrar ingreso o salida" styleClass="boton-primario" onAction="#irAControlAcceso"/>
+    </HBox>
+
+    <!-- Cuatro tarjetas con los indicadores -->
+    <HBox spacing="16">
+        <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS" prefWidth="220">
+            <Label text="Vehículos dentro" styleClass="tarjeta-etiqueta"/>
+            <Label fx:id="dentroLabel" text="0" styleClass="tarjeta-numero"/>
+            <Label fx:id="detalleDentroLabel" styleClass="tarjeta-detalle"/>
+        </VBox>
+        <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS" prefWidth="220">
+            <Label text="Estacionamientos disponibles" styleClass="tarjeta-etiqueta"/>
+            <HBox spacing="6" alignment="BASELINE_LEFT">
+                <Label fx:id="disponiblesLabel" text="0" styleClass="tarjeta-numero"/>
+                <Label fx:id="capacidadLabel" styleClass="tarjeta-unidad"/>
+            </HBox>
+            <Label fx:id="ocupacionLabel" styleClass="tarjeta-detalle"/>
+            <ProgressBar fx:id="ocupacionBarra" progress="0" maxWidth="Infinity" styleClass="barra-ocupacion"/>
+        </VBox>
+        <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS" prefWidth="220">
+            <Label text="Ingresos de hoy" styleClass="tarjeta-etiqueta"/>
+            <Label fx:id="ingresosLabel" text="0" styleClass="tarjeta-numero"/>
+            <Label text="desde las 00:00" styleClass="tarjeta-detalle"/>
+        </VBox>
+        <VBox styleClass="tarjeta" HBox.hgrow="ALWAYS" prefWidth="220">
+            <Label text="Salidas de hoy" styleClass="tarjeta-etiqueta"/>
+            <Label fx:id="salidasLabel" text="0" styleClass="tarjeta-numero"/>
+            <Label fx:id="siguenDentroLabel" styleClass="tarjeta-detalle"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Ultimos movimientos -->
+        <VBox styleClass="tarjeta-tabla" HBox.hgrow="ALWAYS">
+            <HBox styleClass="cabecera" alignment="CENTER_LEFT">
+                <Label text="Últimos movimientos" styleClass="titulo-seccion"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Ver historial completo" styleClass="boton-enlace" onAction="#irAHistorial"/>
+            </HBox>
+            <TableView fx:id="movimientosTabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colHora" text="HORA" prefWidth="70" minWidth="60" styleClass="columna-suave"/>
+                    <TableColumn fx:id="colMovimiento" text="MOVIMIENTO" prefWidth="110" minWidth="104"/>
+                    <TableColumn fx:id="colEstudiante" text="ESTUDIANTE" prefWidth="170" styleClass="columna-fuerte"/>
+                    <TableColumn fx:id="colVehiculo" text="VEHÍCULO" prefWidth="270"/>
+                </columns>
+                <placeholder>
+                    <Label text="Todavía no hay movimientos registrados."/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- Columna derecha -->
+        <VBox spacing="16" prefWidth="340" minWidth="300">
+            <VBox styleClass="tarjeta">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Permanencias largas" styleClass="titulo-seccion"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="● +12 h" styleClass="chip-aviso"/>
+                </HBox>
+                <VBox fx:id="largasCaja" spacing="10"/>
+                <Button text="Revisar en control de acceso" styleClass="boton-secundario"
+                        maxWidth="Infinity" onAction="#irAControlAcceso"/>
+            </VBox>
+            <VBox styleClass="tarjeta">
+                <Label text="Exportar datos" styleClass="titulo-seccion"/>
+                <Label text="Estudiantes, vehículos o historial de accesos en CSV o JSON."
+                       wrapText="true" styleClass="texto-suave"/>
+                <Button text="Exportar…" styleClass="boton-secundario" maxWidth="Infinity" onAction="#exportar"/>
+            </VBox>
+            <Label fx:id="mensajeLabel" visible="false" managed="false" wrapText="true" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+</VBox>
