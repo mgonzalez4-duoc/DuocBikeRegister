@@ -33,8 +33,7 @@
             <!-- Espacio que empuja lo que sigue hacia abajo -->
             <Region VBox.vgrow="ALWAYS"/>
 
-            <Label text="Institución" styleClass="menu-etiqueta"/>
-            <!-- El controlador pone aqui el logotipo (img/logo-duoc.png) si existe -->
+
             <StackPane fx:id="cajaLogo" styleClass="caja-logo">
                 <Label text="Logotipo Duoc UC"/>
             </StackPane>
